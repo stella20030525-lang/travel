@@ -150,6 +150,47 @@
         </div>
     </div>
 
+    <!-- ==================== TRANSLATE 分頁 (全新功能) ==================== -->
+    <div id="tab-translate" class="tab-content px-5">
+        <h2 class="text-xl font-bold border-b-4 border-primary inline-block pb-1 mb-5">隨身翻譯蒟蒻</h2>
+        
+        <div class="bg-white rounded-3xl p-5 border-2 border-border shadow-kawaii">
+            <!-- 語系切換區 -->
+            <div class="flex justify-between items-center bg-gray-50 rounded-xl p-2 mb-4 border border-gray-200">
+                <span id="lang-source" class="font-bold text-primary w-1/3 text-center">中文</span>
+                <button onclick="swapLanguage()" class="w-10 h-10 bg-white border border-gray-200 rounded-full shadow-sm flex items-center justify-center text-gray-500 active:scale-95 transition">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+                <span id="lang-target" class="font-bold text-secondary w-1/3 text-center">越文</span>
+            </div>
+
+            <!-- 輸入區與麥克風 -->
+            <div class="relative mb-4">
+                <textarea id="transInput" placeholder="請輸入文字，或點擊右下角麥克風用語音輸入..." class="w-full bg-[#FFF9F0] border border-border rounded-xl p-3 h-28 outline-none focus:border-primary resize-none text-sm pr-14 shadow-inner"></textarea>
+                <button onclick="startVoiceInput()" id="micBtn" class="absolute bottom-3 right-3 w-10 h-10 bg-primary text-white rounded-full shadow-sm flex items-center justify-center active:bg-primary/80 transition transform">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+
+            <button onclick="executeTranslation()" class="w-full bg-secondary text-white font-bold py-3 rounded-xl shadow-kawaii active:translate-y-1 active:shadow-none transition-all mb-5">
+                <i class="fas fa-language mr-2"></i>開始翻譯
+            </button>
+
+            <!-- 翻譯結果區 -->
+            <div class="relative bg-gray-50 p-4 rounded-xl border border-gray-200 min-h-[100px]">
+                <p class="text-xs text-gray-400 font-bold mb-2">翻譯結果：</p>
+                <p id="transResult" class="text-lg font-bold text-ink mb-6">請先輸入文字</p>
+                
+                <!-- 語音朗讀按鈕 -->
+                <button onclick="speakTranslation()" id="speakerBtn" class="absolute bottom-3 right-3 w-9 h-9 bg-accent text-white rounded-full shadow-sm flex items-center justify-center active:bg-accent/80 transition hidden">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+            </div>
+            
+            <p class="text-[10px] text-gray-400 mt-3 text-center">※ 語音辨識功能需在支援的瀏覽器 (如 Chrome / Safari) 下執行，並允許麥克風權限。</p>
+        </div>
+    </div>
+
     <!-- ==================== WALLET 分頁 ==================== -->
     <div id="tab-wallet" class="tab-content px-5">
         <h2 class="text-xl font-bold border-b-4 border-accent inline-block pb-1 mb-5">匯率換算</h2>
@@ -207,6 +248,28 @@
     <!-- ==================== INFO 分頁 ==================== -->
     <div id="tab-info" class="tab-content px-5">
         <h2 class="text-xl font-bold border-b-4 border-primary inline-block pb-1 mb-5">實用資訊</h2>
+
+        <!-- 星宇航班資訊卡片 -->
+        <div class="bg-white rounded-2xl p-5 border-2 border-border shadow-kawaii mb-6">
+            <h3 class="text-lg font-bold text-primary mb-3"><i class="fas fa-plane mr-2"></i>星宇航空 (STARLUX) 航班</h3>
+            <div class="space-y-4">
+                <div class="flex items-center">
+                    <div class="bg-primary/10 text-primary font-bold px-3 py-2 rounded-xl text-sm mr-4 text-center leading-tight">去程<br><span class="text-xs">10/25</span></div>
+                    <div class="text-sm text-gray-700">
+                        <b class="text-base text-ink">桃園 (TPE) ➔ 峴港 (DAD)</b><br>
+                        起飛 15:20 ｜ 抵達 17:15
+                    </div>
+                </div>
+                <div class="w-full h-px bg-gray-100"></div>
+                <div class="flex items-center">
+                    <div class="bg-secondary/10 text-secondary font-bold px-3 py-2 rounded-xl text-sm mr-4 text-center leading-tight">回程<br><span class="text-xs">10/30</span></div>
+                    <div class="text-sm text-gray-700">
+                        <b class="text-base text-ink">峴港 (DAD) ➔ 桃園 (TPE)</b><br>
+                        起飛 18:25 ｜ 抵達 22:10
+                    </div>
+                </div>
+            </div>
+        </div>
         
         <div class="grid grid-cols-2 gap-3 mb-6">
             <div class="bg-white p-4 rounded-2xl border-2 border-border shadow-kawaii text-center">
@@ -232,25 +295,29 @@
         </div>
     </div>
 
-    <!-- 底部導航欄 -->
-    <nav class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white border-t border-gray-200 px-6 py-3 flex justify-between items-center z-50 rounded-t-3xl shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
-        <button onclick="switchTab('plan')" class="nav-btn active flex flex-col items-center text-gray-400 w-12" data-tab="plan">
+    <!-- 底部導航欄 (均分為 6 等分) -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto bg-white border-t border-gray-200 px-2 py-3 flex justify-between items-center z-50 rounded-t-3xl shadow-[0_-10px_20px_rgba(0,0,0,0.05)]">
+        <button onclick="switchTab('plan')" class="nav-btn active flex flex-col items-center justify-center text-gray-400 flex-1" data-tab="plan">
             <i class="fas fa-map text-xl mb-1"></i>
             <span class="text-[10px] font-bold">行程</span>
         </button>
-        <button onclick="switchTab('guide')" class="nav-btn flex flex-col items-center text-gray-400 w-12" data-tab="guide">
+        <button onclick="switchTab('guide')" class="nav-btn flex flex-col items-center justify-center text-gray-400 flex-1" data-tab="guide">
             <i class="fas fa-book-open text-xl mb-1"></i>
             <span class="text-[10px] font-bold">導覽</span>
         </button>
-        <button onclick="switchTab('wallet')" class="nav-btn flex flex-col items-center text-gray-400 w-12" data-tab="wallet">
+        <button onclick="switchTab('translate')" class="nav-btn flex flex-col items-center justify-center text-gray-400 flex-1" data-tab="translate">
+            <i class="fas fa-language text-xl mb-1"></i>
+            <span class="text-[10px] font-bold">翻譯</span>
+        </button>
+        <button onclick="switchTab('wallet')" class="nav-btn flex flex-col items-center justify-center text-gray-400 flex-1" data-tab="wallet">
             <i class="fas fa-wallet text-xl mb-1"></i>
             <span class="text-[10px] font-bold">匯率</span>
         </button>
-        <button onclick="switchTab('lists')" class="nav-btn flex flex-col items-center text-gray-400 w-12" data-tab="lists">
+        <button onclick="switchTab('lists')" class="nav-btn flex flex-col items-center justify-center text-gray-400 flex-1" data-tab="lists">
             <i class="fas fa-list-check text-xl mb-1"></i>
             <span class="text-[10px] font-bold">清單</span>
         </button>
-        <button onclick="switchTab('info')" class="nav-btn flex flex-col items-center text-gray-400 w-12" data-tab="info">
+        <button onclick="switchTab('info')" class="nav-btn flex flex-col items-center justify-center text-gray-400 flex-1" data-tab="info">
             <i class="fas fa-circle-info text-xl mb-1"></i>
             <span class="text-[10px] font-bold">資訊</span>
         </button>
@@ -262,8 +329,9 @@
     // ================= 行程資料 =================
     const itinerary = {
         1: [
-            { time: "18:30", title: "抵達峴港機場", desc: "搭車直奔半島酒店 (Peninsula Hotel)<br>📍半島酒店 (Peninsula Hotel Danang)", icon: "fa-plane-arrival", color: "text-primary", transport: "車程約 15 分鐘", map: "Peninsula Hotel Danang" },
-            { time: "19:00", title: "開箱無敵海景房", desc: "在陽台吹海風休息整理行李", icon: "fa-bed", color: "text-secondary", image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" },
+            { time: "15:20", title: "星宇航空 ✈️ 飛往峴港", desc: "桃園機場起飛，出發！", icon: "fa-plane-departure", color: "bg-primary text-white p-2 rounded-lg", isImportant: true },
+            { time: "17:15", title: "抵達峴港機場", desc: "順利出關！搭車直奔半島酒店 (Peninsula Hotel)<br>📍半島酒店 (Peninsula Hotel Danang)", icon: "fa-plane-arrival", color: "text-primary", transport: "車程約 15 分鐘", map: "Peninsula Hotel Danang" },
+            { time: "18:30", title: "開箱無敵海景房", desc: "在陽台吹海風休息整理行李", icon: "fa-bed", color: "text-secondary", image: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&q=80" },
             { time: "21:00", title: "龍橋噴火秀 (Cầu Rồng)", desc: "走到愛情橋側觀賞週末限定噴火秀", icon: "fa-fire", color: "text-accent", transport: "車程約 10 分鐘", map: "Dragon Bridge Danang" },
             { time: "21:15", title: "山茶夜市", desc: "買熱帶水果與海鮮串解饞", icon: "fa-store", color: "text-primary", map: "Chợ đêm Sơn Trà" }
         ],
@@ -305,10 +373,11 @@
             { time: "晚上", title: "晚餐：待定", desc: "還在思考要吃什麼，保留彈性", icon: "fa-wine-glass", color: "text-secondary" }
         ],
         6: [
-            { time: "早晨", title: "Citron 頂級早餐", desc: "戶外斗笠包廂看海拍美照", icon: "fa-mug-hot", color: "text-secondary", map: "Citron Restaurant Danang" },
+            { time: "早晨", title: "Citron 頂級早餐", desc: "戶外斗令人包廂看海拍美照", icon: "fa-mug-hot", color: "text-secondary", map: "Citron Restaurant Danang" },
             { time: "11:00", title: "辦理退房", desc: "依依不捨離開度假村", icon: "fa-suitcase", color: "text-gray-500" },
             { time: "12:00", title: "午餐：All Seasons Buffet", desc: "豪華龍蝦與海鮮吃到飽！現點現做", icon: "fa-shrimp", color: "text-accent", map: "All Seasons Buffet Danang" },
-            { time: "14:00", title: "專車前往機場", desc: "帶著滿滿回憶準備回台灣 ✈️", icon: "fa-plane-departure", color: "bg-primary text-white p-2 rounded-lg", isImportant: true, transport: "機場車程", map: "Da Nang International Airport" }
+            { time: "15:30", title: "專車前往機場", desc: "辦理報到手續與掛行李", icon: "fa-car", color: "text-gray-500", transport: "機場車程", map: "Da Nang International Airport" },
+            { time: "18:25", title: "星宇航空 ✈️ 滿載而歸", desc: "峴港起飛 ➔ 22:10 抵達台灣桃園，帶著滿滿回憶回家！", icon: "fa-plane-departure", color: "bg-primary text-white p-2 rounded-lg", isImportant: true }
         ]
     };
 
@@ -325,7 +394,6 @@
 
     // ================= 初始化與 UI 邏輯 =================
     
-    // 切換分頁
     function switchTab(tabId) {
         document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
         document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
@@ -335,7 +403,6 @@
         window.scrollTo(0,0);
     }
 
-    // 渲染行程表
     function renderPlan() {
         const day = document.getElementById('day-selector').value;
         const container = document.getElementById('timeline-container');
@@ -345,20 +412,15 @@
         
         data.forEach(item => {
             const importanceClass = item.isImportant ? 'border-2 border-primary bg-primary/5' : 'border border-gray-100 bg-white';
-            
             let mapBtn = item.map ? `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(item.map)}" target="_blank" class="mt-3 inline-block bg-paper text-primary text-xs font-bold px-3 py-1.5 rounded-lg border border-primary/30 shadow-sm active:bg-primary active:text-white transition"><i class="fas fa-map-location-dot mr-1"></i>Google Maps</a>` : '';
-            
             let transportBadge = item.transport ? `<span class="absolute right-3 top-3 text-[10px] bg-gray-100 text-gray-500 px-2 py-1 rounded-md"><i class="fas fa-car mr-1"></i>${item.transport}</span>` : '';
-            
             let imgBlock = item.image ? `<img src="${item.image}" class="w-full h-32 object-cover rounded-xl mt-3 shadow-sm" loading="lazy">` : '';
 
             html += `
             <div class="relative pl-12 mb-6">
-                <!-- 圓點 -->
                 <div class="absolute left-[13px] top-1 w-6 h-6 rounded-full bg-white border-[3px] border-secondary flex items-center justify-center z-10">
                     <div class="w-2 h-2 bg-secondary rounded-full"></div>
                 </div>
-                <!-- 內容卡片 -->
                 <div class="${importanceClass} rounded-2xl p-4 shadow-kawaii relative z-10">
                     ${transportBadge}
                     <div class="flex items-center mb-1">
@@ -375,16 +437,107 @@
         container.innerHTML = html;
     }
 
-    // ================= 工具功能邏輯 =================
+    // ================= 翻譯功能邏輯 =================
+    let isZhToVi = true;
 
-    // 匯率計算機
+    function swapLanguage() {
+        isZhToVi = !isZhToVi;
+        document.getElementById('lang-source').innerText = isZhToVi ? '中文' : '越文';
+        document.getElementById('lang-target').innerText = isZhToVi ? '越文' : '中文';
+        document.getElementById('transInput').value = '';
+        document.getElementById('transResult').innerText = '請先輸入文字';
+        document.getElementById('speakerBtn').classList.add('hidden');
+    }
+
+    function startVoiceInput() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            alert('抱歉，您的瀏覽器目前不支援語音辨識功能。建議使用 Chrome 或 Safari，並確認麥克風權限已開啟。');
+            return;
+        }
+        
+        const recognition = new SpeechRecognition();
+        recognition.lang = isZhToVi ? 'zh-TW' : 'vi-VN';
+        recognition.interimResults = false;
+        
+        const micBtn = document.getElementById('micBtn');
+        const transInput = document.getElementById('transInput');
+        
+        recognition.onstart = function() {
+            micBtn.classList.add('bg-red-500', 'animate-pulse');
+            transInput.placeholder = '聆聽中，請說話...';
+        };
+        
+        recognition.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            transInput.value = transcript;
+            executeTranslation();
+        };
+        
+        recognition.onerror = function(event) {
+            alert('語音辨識發生錯誤或未收音，請再試一次。');
+        };
+        
+        recognition.onend = function() {
+            micBtn.classList.remove('bg-red-500', 'animate-pulse');
+            transInput.placeholder = '請輸入文字，或點擊右下角麥克風用語音輸入...';
+        };
+        
+        recognition.start();
+    }
+
+    async function executeTranslation() {
+        const text = document.getElementById('transInput').value.trim();
+        const resultBox = document.getElementById('transResult');
+        const speakerBtn = document.getElementById('speakerBtn');
+        
+        if (!text) {
+            resultBox.innerText = '請先輸入文字';
+            speakerBtn.classList.add('hidden');
+            return;
+        }
+        
+        resultBox.innerText = '翻譯中...';
+        speakerBtn.classList.add('hidden');
+        
+        const sourceLang = isZhToVi ? 'zh-TW' : 'vi';
+        const targetLang = isZhToVi ? 'vi' : 'zh-TW';
+        
+        try {
+            // 使用 Google 翻譯非官方開放 API (輕量級前端實作用)
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sourceLang}&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+            const res = await fetch(url);
+            const data = await res.json();
+            
+            let translatedText = '';
+            data[0].forEach(item => {
+                translatedText += item[0];
+            });
+            
+            resultBox.innerText = translatedText;
+            speakerBtn.classList.remove('hidden');
+            
+        } catch (e) {
+            resultBox.innerText = '翻譯失敗，請檢查網路連線。';
+        }
+    }
+
+    function speakTranslation() {
+        const text = document.getElementById('transResult').innerText;
+        if (!text || text === '請先輸入文字' || text === '翻譯中...') return;
+        
+        const lang = isZhToVi ? 'vi-VN' : 'zh-TW';
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ================= 匯率、清單、備忘錄邏輯 =================
     function calculateCurrency() {
         const input = document.getElementById('calcInput').value;
         const rate = parseFloat(document.getElementById('exchangeRate').value) || 780;
         const resultDiv = document.getElementById('calcResult');
-        
         try {
-            // 簡易安全過濾，只允許數學運算符號與數字
             if (/^[0-9+\-*/().\s]+$/.test(input) && input.trim() !== '') {
                 const vnd = eval(input);
                 const twd = Math.round(vnd / rate);
@@ -397,11 +550,9 @@
         }
     }
 
-    // 渲染 Checklist
     function renderChecklist() {
         const container = document.getElementById('checklist-container');
         let savedState = JSON.parse(localStorage.getItem('travel_checklist')) || {};
-        
         let html = '';
         checklistItems.forEach((item, index) => {
             const isChecked = savedState[index] ? 'checked' : '';
@@ -411,18 +562,15 @@
                     <input type="checkbox" class="w-5 h-5 rounded border-gray-300 text-secondary focus:ring-secondary mr-3" 
                            onchange="toggleCheck(${index}, this)" ${isChecked}>
                     <span class="text-sm font-medium select-none ${lineThrough}" id="check-text-${index}">${item}</span>
-                </label>
-            `;
+                </label>`;
         });
         container.innerHTML = html;
     }
 
-    // 切換 Checklist 狀態
     function toggleCheck(index, el) {
         let savedState = JSON.parse(localStorage.getItem('travel_checklist')) || {};
         savedState[index] = el.checked;
         localStorage.setItem('travel_checklist', JSON.stringify(savedState));
-        
         const textSpan = document.getElementById(`check-text-${index}`);
         if (el.checked) {
             textSpan.classList.add('line-through', 'text-gray-400');
@@ -433,7 +581,6 @@
         }
     }
 
-    // 備忘錄功能 (URL 轉 Button)
     function saveMemo() {
         const text = document.getElementById('memoInput').value;
         localStorage.setItem('travel_memo', text);
@@ -441,10 +588,8 @@
     }
 
     function processMemoLinks(text) {
-        // 抓取 URL 的 Regex
         const urlRegex = /(https?:\/\/[^\s]+)/g;
         const display = document.getElementById('memoDisplay');
-        
         if (urlRegex.test(text)) {
             let btns = text.match(urlRegex).map(url => {
                 return `<a href="${url}" target="_blank" class="block w-full bg-secondary text-white text-center py-2 rounded-xl shadow-sm mb-2 active:bg-secondary/80">
@@ -457,7 +602,6 @@
         }
     }
 
-    // 頁面載入初始化
     window.onload = () => {
         renderPlan();
         renderChecklist();
