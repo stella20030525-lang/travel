@@ -150,7 +150,7 @@
         </div>
     </div>
 
-    <!-- ==================== TRANSLATE 分頁 (全新功能) ==================== -->
+    <!-- ==================== TRANSLATE 分頁 ==================== -->
     <div id="tab-translate" class="tab-content px-5">
         <h2 class="text-xl font-bold border-b-4 border-primary inline-block pb-1 mb-5">隨身翻譯蒟蒻</h2>
         
@@ -270,6 +270,47 @@
                 </div>
             </div>
         </div>
+
+        <!-- 住宿資訊卡片 -->
+        <div class="bg-white rounded-2xl p-5 border-2 border-border shadow-kawaii mb-6">
+            <h3 class="text-lg font-bold text-primary mb-4"><i class="fas fa-bed mr-2"></i>住宿資訊</h3>
+            <div class="space-y-4">
+                <div class="flex items-start">
+                    <div class="bg-secondary/10 text-secondary font-bold px-3 py-2 rounded-xl text-sm mr-3 text-center min-w-[75px] leading-tight">
+                        Day 1-3<br><span class="text-xs font-medium text-gray-500">峴港市區</span>
+                    </div>
+                    <div class="text-sm text-gray-700 mt-0.5">
+                        <b class="text-base text-ink block mb-1">半島酒店</b>
+                        <span class="text-xs text-gray-500 block leading-relaxed">Peninsula Hotel Danang</span>
+                        <div class="text-xs mt-1 bg-yellow-50 text-yellow-700 inline-block px-2 py-1 rounded-md border border-yellow-100">✨ 無敵海景房、過馬路即達美溪沙灘</div>
+                    </div>
+                </div>
+                <div class="w-full h-px bg-gray-100"></div>
+                
+                <div class="flex items-start">
+                    <div class="bg-accent/20 text-yellow-600 font-bold px-3 py-2 rounded-xl text-sm mr-3 text-center min-w-[75px] leading-tight">
+                        Day 4<br><span class="text-xs font-medium text-gray-500">會安古鎮</span>
+                    </div>
+                    <div class="text-sm text-gray-700 mt-0.5">
+                        <b class="text-base text-ink block mb-1">Soléa Boutique</b>
+                        <span class="text-xs text-gray-500 block leading-relaxed">Soléa Boutique Hoi An</span>
+                        <div class="text-xs mt-1 bg-yellow-50 text-yellow-700 inline-block px-2 py-1 rounded-md border border-yellow-100">✨ 全新精品飯店、散步即達古鎮</div>
+                    </div>
+                </div>
+                <div class="w-full h-px bg-gray-100"></div>
+                
+                <div class="flex items-start">
+                    <div class="bg-primary/10 text-primary font-bold px-3 py-2 rounded-xl text-sm mr-3 text-center min-w-[75px] leading-tight">
+                        Day 5<br><span class="text-xs font-medium text-gray-500">峴港半島</span>
+                    </div>
+                    <div class="text-sm text-gray-700 mt-0.5">
+                        <b class="text-base text-ink block mb-1">洲際度假酒店</b>
+                        <span class="text-xs text-gray-500 block leading-relaxed">InterContinental Danang</span>
+                        <div class="text-xs mt-1 bg-yellow-50 text-yellow-700 inline-block px-2 py-1 rounded-md border border-yellow-100">✨ 太后級奢華享受、斗笠包廂早餐</div>
+                    </div>
+                </div>
+            </div>
+        </div>
         
         <div class="grid grid-cols-2 gap-3 mb-6">
             <div class="bg-white p-4 rounded-2xl border-2 border-border shadow-kawaii text-center">
@@ -373,7 +414,7 @@
             { time: "晚上", title: "晚餐：待定", desc: "還在思考要吃什麼，保留彈性", icon: "fa-wine-glass", color: "text-secondary" }
         ],
         6: [
-            { time: "早晨", title: "Citron 頂級早餐", desc: "戶外斗令人包廂看海拍美照", icon: "fa-mug-hot", color: "text-secondary", map: "Citron Restaurant Danang" },
+            { time: "早晨", title: "Citron 頂級早餐", desc: "戶外斗笠包廂看海拍美照", icon: "fa-mug-hot", color: "text-secondary", map: "Citron Restaurant Danang" },
             { time: "11:00", title: "辦理退房", desc: "依依不捨離開度假村", icon: "fa-suitcase", color: "text-gray-500" },
             { time: "12:00", title: "午餐：All Seasons Buffet", desc: "豪華龍蝦與海鮮吃到飽！現點現做", icon: "fa-shrimp", color: "text-accent", map: "All Seasons Buffet Danang" },
             { time: "15:30", title: "專車前往機場", desc: "辦理報到手續與掛行李", icon: "fa-car", color: "text-gray-500", transport: "機場車程", map: "Da Nang International Airport" },
